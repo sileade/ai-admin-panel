@@ -330,3 +330,39 @@ ai-admin-panel/
 ## Лицензия
 
 MIT
+
+<!-- audit-2026-12-16:start -->
+## 🔎 Состояние репозитория (аудит 16.12.2026)
+
+| Параметр | Значение |
+|---|---|
+| Статус | Рабочий проект (публичный): AI-CMS и Telegram-бот для Hugo-блога — генерация и редактирование статей, поиск/генерация изображений, локальные LLM (Ollama/LM Studio), Hugo REST API |
+| Стек | TypeScript/React (65), TypeScript (37), Shell (6), SQL (5) |
+| Объём | 145 файлов, ~13509 строк кода |
+| CI | GitHub Actions не настроены. |
+
+### Исправлено в рамках ревью
+
+- Проверено: `pnpm install --frozen-lockfile`, `tsc --noEmit` и сборка проходят без ошибок.
+
+### Известные проблемы и рекомендации
+
+- `setup.sh` и `docker/entrypoint.sh` формируют строку подключения MySQL с паролем — значение берётся из переменных при установке; убедитесь, что сгенерированный `.env` не попадает в репозиторий.
+- Заголовок README («AI Blog Bot») и описание репозитория («AI-powered CMS») расходятся — стоит выбрать одно название.
+- На GitHub нет тегов (topics).
+
+### Переменные окружения
+
+Переменные, которые читает код (найдены автоматически; значения — в `.env`, в репозиторий не коммитить):
+
+- **BUILT**: `BUILT_IN_FORGE_API_KEY`, `BUILT_IN_FORGE_API_URL`
+- **DATABASE**: `DATABASE_URL`
+- **JWT**: `JWT_SECRET`
+- **NODE**: `NODE_ENV`
+- **OAUTH**: `OAUTH_SERVER_URL`
+- **OWNER**: `OWNER_OPEN_ID`
+- **PORT**: `PORT`
+- **TELEGRAM**: `TELEGRAM_ALLOWED_USERS`, `TELEGRAM_BOT_TOKEN`
+- **VITE**: `VITE_APP_ID`, `VITE_FRONTEND_FORGE_API_KEY`, `VITE_FRONTEND_FORGE_API_URL`, `VITE_OAUTH_PORTAL_URL`, `VITE_TG_BOT_USERNAME`
+
+<!-- audit-2026-12-16:end -->
